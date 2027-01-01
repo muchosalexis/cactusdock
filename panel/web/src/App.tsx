@@ -23,10 +23,10 @@ export function App() {
     const onHash = () => setRoute(parseHash());
     const onUnauthorized = () => setAuth(false);
     window.addEventListener('hashchange', onHash);
-    window.addEventListener('muchosblock:unauthorized', onUnauthorized);
+    window.addEventListener('cactusdock:unauthorized', onUnauthorized);
     return () => {
       window.removeEventListener('hashchange', onHash);
-      window.removeEventListener('muchosblock:unauthorized', onUnauthorized);
+      window.removeEventListener('cactusdock:unauthorized', onUnauthorized);
     };
   }, []);
 
@@ -52,7 +52,7 @@ export function App() {
         <header className="topbar">
           <a className="brand" href="#" onClick={(e) => { e.preventDefault(); goHome(); }}>
             <img src="/favicon.svg?v=2" width="36" height="36" alt="" />
-            muchosblock <small>Minecraft</small>
+            CactusDock <small>Minecraft</small>
           </a>
           <div className="topbar-actions">
             <a className="btn btn-ghost btn-sm" href="/maps">Dynamic Maps</a>

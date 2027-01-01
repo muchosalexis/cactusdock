@@ -1,23 +1,23 @@
 <div align="center">
   <img src="panel/web/public/favicon.svg" width="56" alt="">
-  <h1>muchosblock</h1>
+  <h1>CactusDock</h1>
   <p>Self-hosted Minecraft Java server management with a live console, world backups and public 3D maps.</p>
 
-  [![CI](https://github.com/muchosalexis/muchosblock/actions/workflows/ci.yml/badge.svg)](https://github.com/muchosalexis/muchosblock/actions/workflows/ci.yml)
+  [![CI](https://github.com/muchosalexis/cactusdock/actions/workflows/ci.yml/badge.svg)](https://github.com/muchosalexis/cactusdock/actions/workflows/ci.yml)
   [![License](https://img.shields.io/badge/license-AGPL--3.0-82c95c)](LICENSE)
   [![Version](https://img.shields.io/badge/version-1.0.0-blue)](CHANGELOG.md)
   [![Docker](https://img.shields.io/badge/Docker-AMD64%20%7C%20ARM64-2496ed)](docs/installation.md)
 </div>
 
-![muchosblock sign-in page in a moonlit desert](docs/assets/home.jpg)
+![CactusDock sign-in page in a moonlit desert](docs/assets/home.jpg)
 
 ## Start here
 
 Use a Linux host with Docker Engine, the local Docker socket, Compose v2 with `--wait`, Bash and OpenSSL. Allow enough memory and disk for your worlds and modpacks. The admin controls the Docker daemon. Keep the panel on loopback or behind a trusted HTTPS proxy. [Security guide](SECURITY.md)
 
 ```bash
-git clone https://github.com/muchosalexis/muchosblock.git
-cd muchosblock
+git clone https://github.com/muchosalexis/cactusdock.git
+cd cactusdock
 ./install.sh
 ```
 

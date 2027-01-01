@@ -8,7 +8,7 @@ import { config } from './config.js';
 import { HttpError, MODDED_TYPES, getServer } from './servers.js';
 
 const MODRINTH_API = 'https://api.modrinth.com/v2';
-const USER_AGENT = 'muchosblock-panel/1.0 (https://github.com/muchosalexis/muchosblock)';
+const USER_AGENT = 'cactusdock-panel/1.0 (https://github.com/muchosalexis/cactusdock)';
 const FILE_RE = /^[\w.\-+ ()\[\]]+\.jar(\.disabled)?$/i;
 
 function modsDir(id) {

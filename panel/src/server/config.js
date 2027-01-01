@@ -14,7 +14,7 @@ export const config = {
   password,
   origin,
   secret: process.env.PANEL_SECRET || crypto.randomBytes(32).toString('hex'),
-  mcNetwork: process.env.MC_NETWORK || 'muchosblock-net',
+  mcNetwork: process.env.MC_NETWORK || 'cactusdock-net',
   publicHost: process.env.PUBLIC_HOST || '',
   timezone: process.env.TZ || 'Europe/Paris',
   image: process.env.MC_IMAGE || 'itzg/minecraft-server',
@@ -22,5 +22,5 @@ export const config = {
   maxUploadBytes: Number(process.env.MAX_UPLOAD_MB || 4096) * 1024 * 1024,
   webDist: path.resolve(here, '../../dist'),
   sessionTtlMs: 1000 * 60 * 60 * 12,
-  containerPrefix: 'muchosblock-mc-',
+  containerPrefix: process.env.LEGACY_DOCKER_NAMES === 'true' ? 'muchosblock-mc-' : 'cactusdock-mc-',
 };

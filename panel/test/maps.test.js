@@ -30,7 +30,7 @@ after(async () => {
   await fs.rm(root, { recursive: true, force: true });
 });
 const base = 'http://127.0.0.1:' + server.address().port;
-const headers = { cookie: 'muchosblock_session=' + createSession(), 'Content-Type': 'application/json' };
+const headers = { cookie: 'cactusdock_session=' + createSession(), 'Content-Type': 'application/json' };
 const world = 'minecraft:overworld',
   nether = 'minecraft:the_nether';
 const pin = { dimension: world, x: 10, y: 67, z: -16, label: 'Village' };

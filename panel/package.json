@@ -1,5 +1,5 @@
 {
-  "name": "muchosblock-panel",
+  "name": "cactusdock-panel",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -36,5 +36,5 @@
     "vite": "^6.1.0"
   },
   "license": "AGPL-3.0-only",
-  "repository": "https://github.com/muchosalexis/muchosblock.git"
+  "repository": "https://github.com/muchosalexis/cactusdock.git"
 }

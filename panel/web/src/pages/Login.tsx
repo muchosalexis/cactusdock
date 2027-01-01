@@ -37,7 +37,7 @@ export function Login({ onSuccess }: { onSuccess: () => void }) {
       <header>
         <a href="/" className="night-brand">
           <img src="/favicon.svg?v=2" width="32" height="36" alt="" />
-          muchosblock
+          CactusDock
         </a>
         <nav className="night-links">
           <a href="/maps">Dynamic Maps</a>
@@ -48,14 +48,14 @@ export function Login({ onSuccess }: { onSuccess: () => void }) {
       </header>
       <main>
         <div className="night-label">Minecraft Java Edition</div>
-        <h1>muchosblock</h1>
+        <h1>CactusDock</h1>
         <p>Gérez vos serveurs Minecraft, vos mods et vos sauvegardes.</p>
         <button className="night-action" onClick={() => login.current?.showModal()}>
           Connexion <Back width="20" height="20" style={{ transform: 'rotate(180deg)' }} />
         </button>
       </main>
       <footer>
-        <span>© {new Date().getFullYear()} muchosblock</span>
+        <span>© {new Date().getFullYear()} CactusDock</span>
         <nav>
           <a href="/privacy">Confidentialité</a>
           <a href="/terms">Conditions d’utilisation</a>
@@ -101,7 +101,7 @@ export function Login({ onSuccess }: { onSuccess: () => void }) {
           <X />
         </button>
         <img src="/favicon.svg?v=2" width="32" alt="" />
-        <h2 id="about-title">À propos de muchosblock</h2>
+        <h2 id="about-title">À propos de CactusDock</h2>
         <p>
           Ce panel auto-hébergé permet aux administrateurs de démarrer leurs serveurs Minecraft, de suivre le chat, d’installer
           des mods et de restaurer leurs mondes.
@@ -111,7 +111,7 @@ export function Login({ onSuccess }: { onSuccess: () => void }) {
           restaurer plus tard. Cette connexion est facultative.
         </p>
         <p>v1.0.0 · AGPL-3.0-only · Space Grotesk (OFL) · BlueMap (MIT)</p>
-        <a href="https://github.com/muchosalexis/muchosblock" target="_blank" rel="noreferrer">Code source et crédits ↗</a>
+        <a href="https://github.com/muchosalexis/cactusdock" target="_blank" rel="noreferrer">Code source et crédits ↗</a>
         <a href="/privacy">Comment vos données sont utilisées ↗</a>
       </dialog>
     </div>

@@ -7,7 +7,7 @@ import path from 'node:path';
 import { getServer, HttpError } from './servers.js';
 
 const env = process.env;
-const dir = env.DRIVE_STATE_DIR || '/var/lib/muchosblock';
+const dir = env.DRIVE_STATE_DIR || '/var/lib/cactusdock';
 const client = { client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET };
 const redirect_uri = env.GOOGLE_REDIRECT_URI ||
   (env.PANEL_ORIGIN && new URL('/api/google/callback', env.PANEL_ORIGIN).href);
@@ -135,6 +135,11 @@ async function files(call, q) {
   } while (pageToken);
   return result;
 }
+// Keep pre-rename folders and backups in the same retention set.
+function markerQuery(suffix, marker) {
+  const keys = ['cactusdock', 'muchosblock'];
+  return '(' + keys.map(key => `appProperties has { key='${key}${suffix}' and value='${marker}' }`).join(' or ') + ')';
+}
 async function folder(call, name, parent, marker) {
   const mimeType = 'application/vnd.google-apps.folder';
   const [existing] = await files(
@@ -143,14 +148,12 @@ async function folder(call, name, parent, marker) {
       parent +
       "' in parents and mimeType='" +
       mimeType +
-      "' and appProperties has { key='muchosblockFolder' and value='" +
-      marker +
-      "' }",
+      "' and " + markerQuery('Folder', marker),
   );
   if (existing) return existing.id;
   return (
     await (
-      await call(api, json({ mimeType, name, parents: [parent], appProperties: { muchosblockFolder: marker } }))
+      await call(api, json({ mimeType, name, parents: [parent], appProperties: { cactusdockFolder: marker } }))
     ).json()
   ).id;
 }
@@ -166,7 +169,7 @@ export async function callback(query, session) {
     if (!result.refresh_token) throw new HttpError(400, 'Offline access denied');
     const call = google(result.access_token);
     const { email } = await (await call('https://openidconnect.googleapis.com/v1/userinfo')).json();
-    const root = await folder(call, 'muchosblock', 'root', 'root');
+    const root = await folder(call, 'CactusDock', 'root', 'root');
     const marker = path.basename(file, '.json');
     const target = await folder(call, id, root, marker);
     await save(id, { email, folder: target, marker, refresh: result.refresh_token, errors: {} });
@@ -187,9 +190,7 @@ async function list(call, account) {
     call,
     "'" +
       account.folder +
-      "' in parents and appProperties has { key='muchosblock' and value='" +
-      account.marker +
-      "' }",
+      "' in parents and " + markerQuery('', account.marker),
   );
   return items
     .map((f) => ({
@@ -279,7 +280,7 @@ export async function syncBackup(id, file, backup) {
             name: backup.name + '.zip',
             parents: [account.folder],
             mimeType: 'application/zip',
-            appProperties: { muchosblock: account.marker, createdAt: backup.createdAt, daily: backup.daily },
+            appProperties: { cactusdock: account.marker, createdAt: backup.createdAt, daily: backup.daily },
           },
           file,
           backup.size,

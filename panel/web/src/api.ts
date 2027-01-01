@@ -35,6 +35,7 @@ export interface BackupSettings {
 }
 
 export interface ServerStatus {
+  containerName: string;
   state: ServerState;
   containerExists: boolean;
   startedAt: string | null;
@@ -219,7 +220,7 @@ export async function request<T>(path: string, init: RequestInit = {}): Promise<
     ...init,
   });
   if (res.status === 401 && !path.startsWith('/auth/')) {
-    window.dispatchEvent(new CustomEvent('muchosblock:unauthorized'));
+    window.dispatchEvent(new CustomEvent('cactusdock:unauthorized'));
   }
   const text = await res.text();
   const data = text ? JSON.parse(text) : null;
@@ -237,7 +238,7 @@ function upload<T>(path: string, file: File, onProgress?: (p: number) => void): 
     xhr.onload = () => {
       let data: { error?: string } | null = null;
       try { data = xhr.responseText ? JSON.parse(xhr.responseText) : null; } catch { /* ignore */ }
-      if (xhr.status === 401) window.dispatchEvent(new CustomEvent('muchosblock:unauthorized'));
+      if (xhr.status === 401) window.dispatchEvent(new CustomEvent('cactusdock:unauthorized'));
       if (xhr.status >= 200 && xhr.status < 300) resolve(data as T);
       else reject(new ApiError(xhr.status, data?.error || `Error ${xhr.status}`));
     };

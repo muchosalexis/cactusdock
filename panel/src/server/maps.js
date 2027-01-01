@@ -16,7 +16,7 @@ const state = new Map(),
   busy = new Map(),
   views = new Map(),
   positions = new Map();
-const renderer = (id) => 'muchosblock-render-' + id;
+const renderer = (id) => (process.env.LEGACY_DOCKER_NAMES === 'true' ? 'muchosblock-render-' : 'cactusdock-render-') + id;
 const empty = () => ({
   enabled: false,
   public: false,
@@ -126,7 +126,7 @@ async function running(id) {
   const c = docker.getContainer(renderer(id));
   try {
     const info = await c.inspect();
-    if (info.Config.Labels?.['muchosblock.map'] !== id) throw new Error('Renderer name conflict');
+    if ((info.Config.Labels?.['cactusdock.map'] ?? info.Config.Labels?.['muchosblock.map']) !== id) throw new Error('Renderer name conflict');
     return { c, info };
   } catch (e) {
     if (e.statusCode === 404) return null;
@@ -257,7 +257,7 @@ async function render(id, force, job) {
       Image: image,
       User: process.getuid() + ':' + process.getgid(),
       name: renderer(id),
-      Labels: { 'muchosblock.map': id },
+      Labels: { 'cactusdock.map': id },
       Cmd: cmd,
       Env: ['JAVA_TOOL_OPTIONS=-Xmx2G'],
       HostConfig: {
@@ -578,7 +578,7 @@ export function mapFiles(app) {
           .type('html')
           .send(
             html
-              .replace('<title>BlueMap</title>', '<title>Dynamic Maps · muchosblock</title>')
+              .replace('<title>BlueMap</title>', '<title>Dynamic Maps · CactusDock</title>')
               .replace(
                 '</head>',
                 '<link rel="stylesheet" href="/map-view.css"><script defer src="/map-view-live.js"></script></head>',

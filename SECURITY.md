@@ -1,6 +1,6 @@
 # Security
 
-Use [private vulnerability reporting](https://github.com/muchosalexis/muchosblock/security/advisories/new) when enabled. Otherwise contact the maintainer privately through the repository's contact channel before sharing technical details. Include the affected version, environment, impact and a minimal reproduction with dummy data. Keep credentials, player data, server archives and private URLs out of public issues.
+Use [private vulnerability reporting](https://github.com/muchosalexis/cactusdock/security/advisories/new) when enabled. Otherwise contact the maintainer privately through the repository's contact channel before sharing technical details. Include the affected version, environment, impact and a minimal reproduction with dummy data. Keep credentials, player data, server archives and private URLs out of public issues.
 
 ## Trust boundaries
 

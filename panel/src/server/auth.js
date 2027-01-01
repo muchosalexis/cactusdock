@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import { rateLimit, ipKeyGenerator } from 'express-rate-limit';
 import { config } from './config.js';
 
-const COOKIE = 'muchosblock_session';
+const COOKIE = 'cactusdock_session';
 // The single panel process owns sessions. Restarting it revokes all credentials.
 const sessions = new Map();
 
@@ -70,7 +70,7 @@ export function loginLimiter() {
 function requestToken(req) {
   if (req.cookies) return req.cookies[COOKIE];
   // WebSocket upgrades bypass Express and cookie-parser.
-  return req.headers.cookie?.match(/(?:^|;\s*)muchosblock_session=([\w-]{43})(?:;|$)/)?.[1];
+  return req.headers.cookie?.match(/(?:^|;\s*)cactusdock_session=([\w-]{43})(?:;|$)/)?.[1];
 }
 
 export function isAuthenticatedRequest(req) {

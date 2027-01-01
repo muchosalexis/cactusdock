@@ -41,8 +41,8 @@ jobs:
         with:
           context: ./panel
           platforms: linux/amd64,linux/arm64
-          outputs: type=oci,dest=/tmp/muchosblock.tar
+          outputs: type=oci,dest=/tmp/cactusdock.tar
       - name: Check runtime image
         run: |
-          docker build -t muchosblock:ci panel
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock:ro aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 muchosblock:ci
+          docker build -t cactusdock:ci panel
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock:ro aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 cactusdock:ci

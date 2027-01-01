@@ -4,7 +4,7 @@ import { HttpError } from './servers.js';
 
 const base = 'https://maven.neoforged.net/releases/net/neoforged';
 const manifestUrl = 'https://piston-meta.mojang.com/mc/game/version_manifest_v2.json';
-const file = path.join(process.env.PANEL_STATE_DIR || '/var/lib/muchosblock', 'neoforge-v1.json');
+const file = path.join(process.env.PANEL_STATE_DIR || '/var/lib/cactusdock', 'neoforge-v1.json');
 const interval = 6 * 3600000;
 let cache, pending;
 

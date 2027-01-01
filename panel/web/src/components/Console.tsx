@@ -67,7 +67,7 @@ export function Console({ serverId, running, chat = false }: { chat?: boolean; s
       ws.onclose = (event) => {
         setConnected(false);
         if (!closed && event.code === 4001) {
-          window.dispatchEvent(new CustomEvent('muchosblock:unauthorized'));
+          window.dispatchEvent(new CustomEvent('cactusdock:unauthorized'));
           return;
         }
         if (!closed) retry = setTimeout(connect, 2000);

@@ -7,14 +7,14 @@ services:
     labels:
       traefik.enable: "true"
       traefik.docker.network: ${TRAEFIK_NETWORK:-traefik-net}
-      traefik.http.routers.muchosblock.rule: Host(`${PANEL_DOMAIN}`)
-      traefik.http.routers.muchosblock.entrypoints: websecure
-      traefik.http.routers.muchosblock.tls.certresolver: ${TRAEFIK_RESOLVER:-letsencrypt}
-      traefik.http.services.muchosblock.loadbalancer.server.port: "8080"
-      traefik.http.routers.muchosblock-http.rule: Host(`${PANEL_DOMAIN}`)
-      traefik.http.routers.muchosblock-http.entrypoints: web
-      traefik.http.routers.muchosblock-http.middlewares: muchosblock-tls
-      traefik.http.middlewares.muchosblock-tls.redirectscheme.scheme: https
+      traefik.http.routers.cactusdock.rule: Host(`${PANEL_DOMAIN}`)
+      traefik.http.routers.cactusdock.entrypoints: websecure
+      traefik.http.routers.cactusdock.tls.certresolver: ${TRAEFIK_RESOLVER:-letsencrypt}
+      traefik.http.services.cactusdock.loadbalancer.server.port: "8080"
+      traefik.http.routers.cactusdock-http.rule: Host(`${PANEL_DOMAIN}`)
+      traefik.http.routers.cactusdock-http.entrypoints: web
+      traefik.http.routers.cactusdock-http.middlewares: cactusdock-tls
+      traefik.http.middlewares.cactusdock-tls.redirectscheme.scheme: https
 networks:
   edge:
     external: true

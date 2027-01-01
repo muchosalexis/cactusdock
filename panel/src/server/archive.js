@@ -57,7 +57,7 @@ export function zipStream(cwd, entries) {
 }
 
 export async function downloadTo(url, dest, { headers = {}, maxBytes = 2 * 1024 * 1024 * 1024 } = {}) {
-  const res = await fetch(url, { headers: { 'User-Agent': 'muchosblock-panel/1.0', ...headers }, redirect: 'follow' });
+  const res = await fetch(url, { headers: { 'User-Agent': 'cactusdock-panel/1.0', ...headers }, redirect: 'follow' });
   if (!res.ok || !res.body) throw new HttpError(502, `Download failed (${res.status}) for ${url}`);
   const len = Number(res.headers.get('content-length') || 0);
   if (len > maxBytes) throw new HttpError(413, 'File too large');

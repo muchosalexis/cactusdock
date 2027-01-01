@@ -25,7 +25,7 @@ setting() {
 }
 
 if [[ ! -e .env ]]; then
-  echo 'muchosblock • This administrator controls the local Docker daemon.'
+  echo 'CactusDock • This administrator controls the local Docker daemon.'
   echo 'Read the Minecraft EULA at https://aka.ms/MinecraftEULA'
   ask 'Accept the Minecraft EULA? Type yes to accept.' no
   [[ $REPLY == yes ]] || fail 'Setup cancelled before writing configuration.'

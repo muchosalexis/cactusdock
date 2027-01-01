@@ -163,7 +163,7 @@ export function buildRouter() {
   api.get(
     '/google/callback',
     wrap(async (req, res) => {
-      const id = await drive.callback(req.query, req.cookies.muchosblock_session);
+      const id = await drive.callback(req.query, req.cookies.cactusdock_session);
       res.redirect('/#/server/' + id + '/world');
     }),
   );
@@ -173,7 +173,7 @@ export function buildRouter() {
   );
   api.post(
     '/servers/:id/drive/connect',
-    wrap(async (req, res) => res.json(await drive.connect(req.params.id, req.cookies.muchosblock_session))),
+    wrap(async (req, res) => res.json(await drive.connect(req.params.id, req.cookies.cactusdock_session))),
   );
   api.delete(
     '/servers/:id/drive',

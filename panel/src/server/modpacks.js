@@ -11,7 +11,7 @@ const CF_GAME_MINECRAFT = 432;
 const CF_CLASS_MODPACKS = 4471;
 const CF_LOADER_TYPE = { forge: 1, fabric: 4, quilt: 5, neoforge: 6 };
 const MODRINTH_API = 'https://api.modrinth.com/v2';
-const UA = 'muchosblock-panel/1.0 (https://github.com/muchosalexis/muchosblock)';
+const UA = 'cactusdock-panel/1.0 (https://github.com/muchosalexis/cactusdock)';
 
 const LOADER_TO_TYPE = {
   neoforge: 'NEOFORGE',

@@ -350,7 +350,7 @@ function SettingsTab({ server, onSaved, onDelete }: { server: Server; onSaved: (
         <ServerForm values={values} onChange={setValues} mode="edit" />
         <div className="row between mt" style={{ paddingTop: 16, borderTop: '1px solid var(--border)' }}>
           <span className="muted" style={{ fontSize: 12 }}>
-            ID <code className="mono">{server.id}</code> · container <code className="mono">muchosblock-mc-{server.id}</code> ·
+            ID <code className="mono">{server.id}</code> · container <code className="mono">{server.status.containerName}</code> ·
             folder <code className="mono">servers/{server.id}/</code>
           </span>
           <button className="btn btn-primary" disabled={busy} onClick={save}>

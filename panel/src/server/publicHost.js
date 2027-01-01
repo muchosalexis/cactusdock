@@ -8,7 +8,7 @@ let cached = { value: '', at: 0 };
 async function detectPublicIp() {
   for (const url of PROVIDERS) {
     try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(4000), headers: { 'User-Agent': 'muchosblock-panel/1.0' } });
+      const res = await fetch(url, { signal: AbortSignal.timeout(4000), headers: { 'User-Agent': 'cactusdock-panel/1.0' } });
       if (!res.ok) continue;
       const ip = (await res.text()).trim();
       if (/^(\d{1,3}\.){3}\d{1,3}$/.test(ip) || /^[0-9a-f:]+$/i.test(ip)) return ip;

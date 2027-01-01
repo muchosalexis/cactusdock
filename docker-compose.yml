@@ -1,7 +1,7 @@
 services:
   panel:
     build: ./panel
-    image: ${PANEL_IMAGE:-muchosblock-panel:local}
+    image: ${PANEL_IMAGE:-cactusdock-panel:local}
     restart: unless-stopped
     env_file: .env
     environment:
@@ -12,7 +12,7 @@ services:
       - "127.0.0.1:${PANEL_PORT:-8080}:8080"
     volumes:
       - ./servers:/servers
-      - state:/var/lib/muchosblock
+      - state:/var/lib/cactusdock
       - /var/run/docker.sock:/var/run/docker.sock
     networks: [minecraft]
 volumes:

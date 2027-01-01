@@ -28,10 +28,16 @@ The installer reuses an existing regular .env file. Its interactive fields suppo
 
 Back up first. Review the change log, then run `git pull --ff-only` and `docker compose up -d --build --wait`. Rebuilding the panel expires admin sessions. Stop game servers in the UI when you need them offline. They run independently of the panel.
 
-After a versioned container is published, set `PANEL_IMAGE=ghcr.io/muchosalexis/muchosblock:1.0.0` in .env and run `docker compose pull panel` followed by `docker compose up -d --no-build --wait`. Private packages require an authenticated Docker client. The installer uses a local build.
+After a versioned container is published, set `PANEL_IMAGE=ghcr.io/muchosalexis/cactusdock:1.0.0` in .env and run `docker compose pull panel` followed by `docker compose up -d --no-build --wait`. Private packages require an authenticated Docker client. The installer uses a local build.
 
 ## Recovery
 
-Stop game servers, then stop the panel. Keep an encrypted, off-host copy of .env, the complete servers directory and the Docker volume mounted at /var/lib/muchosblock. Find its actual name using `docker volume ls` and the Compose project name. Preserve file ownership.
+Stop game servers, then stop the panel. Keep an encrypted, off-host copy of .env, the complete servers directory and the Docker volume mounted at /var/lib/cactusdock. Find its actual name using `docker volume ls` and the Compose project name. Preserve file ownership.
 
 Restore those files and volume contents on a clean host before starting the panel with the same project name and settings. Check server versions, ports, backups and Drive connectivity. Start a game server from its card and verify the world. In **World**, a ZIP restore only replaces world data. Mods, server configuration and OAuth credentials are separate.
+
+## Upgrading from muchosblock
+
+Keep the original installation directory, including its servers folder and .env. Before starting CactusDock, add `LEGACY_DOCKER_NAMES=true` to .env and set `COMPOSE_PROJECT_NAME` to the previous Compose project name (normally `muchosblock`). This keeps the same game and renderer containers, network and state volume. Update the Git remote with `git remote set-url origin https://github.com/muchosalexis/cactusdock.git`. Follow the update steps above and sign in again.
+
+The existing state volume is now mounted at `/var/lib/cactusdock`. Update any custom container paths accordingly. Drive still recognizes earlier backup and folder markers, so existing folders can keep their original names.

@@ -235,7 +235,7 @@ export async function createServer(input) {
     loaderVersion: '',
     memory: '4G',
     port,
-    motd: `${name} — muchosblock`,
+    motd: `${name} — CactusDock`,
     difficulty: 'normal',
     gamemode: 'survival',
     maxPlayers: 20,
@@ -441,9 +441,9 @@ async function createContainer(server) {
     Tty: false,
     OpenStdin: false,
     Labels: {
-      'muchosblock.managed': 'true',
-      'muchosblock.id': server.id,
-      'muchosblock.config-hash': configHash(server, image, hostDir),
+      'cactusdock.managed': 'true',
+      'cactusdock.id': server.id,
+      'cactusdock.config-hash': configHash(server, image, hostDir),
     },
     ExposedPorts: { '25565/tcp': {} },
     HostConfig: {
@@ -467,7 +467,7 @@ export async function ensureContainer(server) {
   let container = await findContainer(containerName(server.id));
   if (container) {
     const info = await container.inspect();
-    const current = info.Config?.Labels?.['muchosblock.config-hash'];
+    const current = (info.Config?.Labels?.['cactusdock.config-hash'] ?? info.Config?.Labels?.['muchosblock.config-hash']);
     if (current === expected) return container;
     if (info.State?.Running) {
       throw new HttpError(409, 'Configuration changed: stop the server to apply the changes');
@@ -545,13 +545,14 @@ export function stateFromInspect(info) {
 export async function serverStatus(server) {
   const container = await findContainer(containerName(server.id));
   if (!container) {
-    return { state: 'offline', containerExists: false, startedAt: null, configDirty: false };
+    return { containerName: containerName(server.id), state: 'offline', containerExists: false, startedAt: null, configDirty: false };
   }
   const info = await container.inspect();
   const hostDir = await resolveHostServersDir();
   const image = `${config.image}:java${serverJava(server)}`;
-  const dirty = info.Config?.Labels?.['muchosblock.config-hash'] !== configHash(server, image, hostDir);
+  const dirty = (info.Config?.Labels?.['cactusdock.config-hash'] ?? info.Config?.Labels?.['muchosblock.config-hash']) !== configHash(server, image, hostDir);
   return {
+    containerName: containerName(server.id),
     state: stateFromInspect(info),
     containerExists: true,
     startedAt: info.State?.Running ? info.State.StartedAt : null,

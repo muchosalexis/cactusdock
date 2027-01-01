@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { lines, technical, parseChat, chatCommand } from '../src/server/logs.js';
-const root = await fs.mkdtemp(path.join(os.tmpdir(), 'muchosblock-'));
+const root = await fs.mkdtemp(path.join(os.tmpdir(), 'cactusdock-'));
 Object.assign(process.env, {
   TZ: 'Europe/Paris',
   SERVERS_DIR: root,
@@ -238,7 +238,7 @@ test('authenticated chat websocket only sends public messages and constrains RCO
   http.listen(0, '127.0.0.1');
   await once(http, 'listening');
   const ws = new WebSocket('ws://127.0.0.1:' + http.address().port + '/ws/chat/' + id, {
-    headers: { cookie: 'muchosblock_session=' + createSession() },
+    headers: { cookie: 'cactusdock_session=' + createSession() },
   });
   t.after(() => {
     ws.terminate();

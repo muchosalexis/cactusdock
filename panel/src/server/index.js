@@ -77,7 +77,7 @@ async function bootstrap() {
 }
 
 server.listen(config.port, async () => {
-  console.log(`[panel] muchosblock écoute sur :${config.port}`);
+  console.log(`[panel] CactusDock écoute sur :${config.port}`);
   await bootstrap();
 });
 

@@ -94,7 +94,7 @@ export function Drive({ id, offline, backups, onJob }: Props) {
         <>
           <strong>{state.email}</strong>
           <a target="_blank" rel="noreferrer" href={'https://drive.google.com/drive/folders/' + state.folder}>
-            muchosblock / {id} ↗
+            CactusDock / {id} ↗
           </a>
           <div className="muted">
             {files.filter((f) => !f.daily).length} / 5 regular · {files.filter((f) => f.daily).length} / 7 daily ·{' '}

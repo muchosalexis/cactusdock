@@ -18,7 +18,7 @@ export function Maps() {
   const [maps, setMaps] = useState<Card[]>();
   const [failed, setFailed] = useState(false);
   useEffect(() => {
-    document.title = 'Dynamic Maps · muchosblock';
+    document.title = 'Dynamic Maps · CactusDock';
     const refresh = async () => {
       try {
         const response = await fetch('/api/public/maps');
@@ -38,7 +38,7 @@ export function Maps() {
       <header>
         <a className="night-brand" href="/">
           <img src="/favicon.svg" width="32" alt="" />
-          muchosblock
+          CactusDock
         </a>
         <a href="/" className="row">
           <Back /> Accueil
@@ -47,7 +47,7 @@ export function Maps() {
       <main>
         <div className="atlas-eyebrow">MINECRAFT JAVA EDITION</div>
         <h1>Dynamic Maps</h1>
-        <p>Explorez les mondes de muchosblock en 2D et en 3D.</p>
+        <p>Explorez les mondes de CactusDock en 2D et en 3D.</p>
         {failed ? (
           <div className="alert err">Cartes indisponibles. Nouvelle tentative automatique…</div>
         ) : !maps ? (
