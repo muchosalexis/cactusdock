@@ -1,0 +1,5 @@
+networks:
+  minecraft:
+    ipam:
+      config:
+        - subnet: ${MC_SUBNET:?Choose an unused Docker subnet}

@@ -1,0 +1,37 @@
+# Installation and maintenance
+
+Use a local Linux Docker Engine with access to `/var/run/docker.sock`. Choose a dedicated host or VM. The panel manages sibling containers and resolves their host paths through Docker. Use one installation per daemon because game and renderer names are derived from server IDs.
+
+## Manual setup
+
+```bash
+cp .env.example .env
+chmod 600 .env
+openssl rand -hex 24
+openssl rand -hex 32
+openssl rand -base64 32
+```
+
+Put the three generated values into `PANEL_PASSWORD`, `PANEL_SECRET` and `GOOGLE_TOKEN_ENCRYPTION_KEY`, respectively. Keep the last value for recovery. Use single quotes around values containing dollar signs. Read the [Minecraft EULA](https://aka.ms/MinecraftEULA) and set `MINECRAFT_EULA=true` if you accept. Start the stack.
+
+```bash
+docker compose config -q
+docker compose up -d --build --wait
+docker compose ps
+```
+
+Visit http://localhost:8080. For a remote machine, forward the port with `ssh -L 8080:127.0.0.1:8080 user@host` or configure [HTTPS](configuration.md). Game containers publish their own TCP ports on the host. Restrict those ports with host firewall policies and use a Minecraft whitelist for private games.
+
+The installer reuses an existing regular .env file. Its interactive fields support single-line values without apostrophes or backslashes. For manual values, use Compose dotenv quoting.
+
+## Updates
+
+Back up first. Review the change log, then run `git pull --ff-only` and `docker compose up -d --build --wait`. Rebuilding the panel expires admin sessions. Stop game servers in the UI when you need them offline. They run independently of the panel.
+
+After a versioned container is published, set `PANEL_IMAGE=ghcr.io/muchosalexis/muchosblock:1.0.0` in .env and run `docker compose pull panel` followed by `docker compose up -d --no-build --wait`. Private packages require an authenticated Docker client. The installer uses a local build.
+
+## Recovery
+
+Stop game servers, then stop the panel. Keep an encrypted, off-host copy of .env, the complete servers directory and the Docker volume mounted at /var/lib/muchosblock. Find its actual name using `docker volume ls` and the Compose project name. Preserve file ownership.
+
+Restore those files and volume contents on a clean host before starting the panel with the same project name and settings. Check server versions, ports, backups and Drive connectivity. Start a game server from its card and verify the world. In **World**, a ZIP restore only replaces world data. Mods, server configuration and OAuth credentials are separate.

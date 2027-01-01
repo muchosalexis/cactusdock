@@ -1,0 +1,77 @@
+@font-face {
+  font-family: Space;
+  src: url('/space.woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #000;
+  color: #f7f7f7;
+  font:
+    16px/1.7 Space,
+    Arial,
+    sans-serif;
+}
+header,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 24px 5vw;
+  border-bottom: 1px solid #222;
+}
+header a:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  color: white;
+}
+main {
+  width: min(720px, 88%);
+  margin: clamp(48px, 8vw, 110px) auto;
+}
+h1,
+h2 {
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(38px, 6vw, 68px);
+  margin: 12px 0 32px;
+}
+h2 {
+  font-size: 24px;
+  margin: 40px 0 12px;
+}
+p {
+  color: #c1c5cb;
+  margin: 10px 0;
+}
+a {
+  color: #cef6a1;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+a:hover {
+  text-decoration: underline;
+}
+small,
+footer,
+header {
+  font-size: 14px;
+  color: #a6acb6;
+}
+footer {
+  border-top: 1px solid #222;
+  border-bottom: 0;
+}

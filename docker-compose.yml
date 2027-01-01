@@ -1,0 +1,22 @@
+services:
+  panel:
+    build: ./panel
+    image: ${PANEL_IMAGE:-muchosblock-panel:local}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      SERVERS_DIR: /servers
+      MC_NETWORK: ${COMPOSE_PROJECT_NAME}_minecraft
+      PORT: 8080
+    ports:
+      - "127.0.0.1:${PANEL_PORT:-8080}:8080"
+    volumes:
+      - ./servers:/servers
+      - state:/var/lib/muchosblock
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks: [minecraft]
+volumes:
+  state:
+networks:
+  minecraft:
+    name: ${COMPOSE_PROJECT_NAME}_minecraft

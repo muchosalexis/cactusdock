@@ -1,0 +1,240 @@
+@font-face {
+  font-family: Space;
+  src: url(/space.woff2) format('woff2');
+  font-weight: 300 700;
+}
+#app {
+  display: none !important;
+}
+#mb-view {
+  --g: clamp(12px, 2vw, 26px);
+  --bottom: max(var(--g), env(safe-area-inset-bottom));
+  position: fixed;
+  inset: max(var(--g), env(safe-area-inset-top)) max(var(--g), env(safe-area-inset-right)) var(--bottom)
+    max(var(--g), env(safe-area-inset-left));
+  z-index: 10000;
+  pointer-events: none;
+  color: #fff;
+  font:
+    500 14px/1.35 Space,
+    sans-serif;
+  color-scheme: dark;
+  user-select: none;
+}
+#mb-view * {
+  box-sizing: border-box;
+}
+#mb-view .mb-glass,
+#mb-view output {
+  position: absolute;
+  background: rgba(3, 5, 7, 0.91);
+  box-shadow: 0 6px 24px #0004;
+  backdrop-filter: blur(20px);
+  border: 1px solid #ffffff26;
+  border-radius: 20px;
+  pointer-events: auto;
+}
+#mb-view button,
+#mb-view a,
+#mb-view select {
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 14px;
+  font: inherit;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  touch-action: manipulation;
+}
+#mb-view button:hover,
+#mb-view a:hover,
+#mb-view select {
+  background: #ffffff18;
+}
+#mb-view svg {
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#mb-view header,
+#mb-view footer {
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  gap: 4px;
+}
+#mb-view header {
+  left: 0;
+  top: 0;
+  max-width: calc(100% - 60px);
+}
+#mb-view header div {
+  padding: 0 14px 0 4px;
+  min-width: 0;
+}
+#mb-view header b {
+  display: block;
+  max-width: 250px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 16px;
+  letter-spacing: -0.03em;
+}
+#mb-view small {
+  display: block;
+  font:
+    400 12px Space,
+    sans-serif;
+  color: #b5bbc1;
+}
+#mb-status.online {
+  color: #86e6ae;
+}
+#mb-view select {
+  max-width: min(36vw, 210px);
+  font-size: 13px;
+  border-right: 6px solid transparent;
+}
+#mb-view option {
+  background: #111;
+}
+#mb-view #mb-full {
+  top: 0;
+  right: 0;
+  width: 52px;
+  height: 52px;
+  background: #050609e8;
+  border-radius: 18px;
+}
+#mb-view aside {
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 4px;
+  display: grid;
+  gap: 2px;
+}
+#mb-view aside button,
+#mb-view a {
+  font-size: 24px;
+}
+#mb-north {
+  color: #94edb1 !important;
+}
+#mb-view footer,
+#mb-drawer,
+#mb-coords,
+#mb-view output {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+}
+#mb-view footer button {
+  font-weight: 600;
+  padding: 0 18px;
+}
+#mb-view footer button[aria-pressed='true'] {
+  background: white;
+  color: #080909;
+}
+#mb-view #mb-drawer {
+  width: min(360px, 100%);
+  bottom: 68px;
+  max-height: calc(100% - 140px);
+  padding: 16px;
+  overflow: auto;
+  z-index: 2;
+  overscroll-behavior: contain;
+}
+#mb-drawer strong {
+  display: block;
+  color: #9be9bb;
+  margin: 6px 10px 8px;
+}
+#mb-view #mb-drawer button {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  overflow-wrap: anywhere;
+  gap: 12px;
+  padding: 8px 10px;
+}
+#mb-drawer img {
+  width: 30px;
+  image-rendering: pixelated;
+  border-radius: 5px;
+}
+#mb-coords {
+  position: absolute;
+  bottom: 67px;
+  background: #000a;
+  border-radius: 12px;
+  padding: 5px 12px;
+  font: 12px monospace;
+  white-space: pre;
+}
+#mb-view output {
+  bottom: 50%;
+  padding: 12px 20px;
+  text-align: center;
+  width: max-content;
+  max-width: 90%;
+}
+#mb-view output:empty,
+#mb-view.mb-immersive > :not(#mb-full) {
+  display: none;
+}
+#mb-view.mb-immersive #mb-full {
+  opacity: 0.55;
+}
+@media (max-width: 600px) {
+  #mb-view header {
+    width: calc(100% - 60px);
+  }
+  #mb-view header div {
+    flex: 1;
+    padding-right: 2px;
+  }
+  #mb-view header b {
+    font-size: 14px;
+  }
+  #mb-view header small {
+    font-size: 10px;
+  }
+  #mb-view select {
+    max-width: 32vw;
+    padding-left: 6px;
+    font-size: 12px;
+  }
+  #mb-view footer button {
+    padding-inline: 14px;
+  }
+}
+@media (max-height: 500px) {
+  #mb-view aside {
+    top: auto;
+    bottom: 0;
+    transform: none;
+  }
+  #mb-view #mb-full {
+    right: 66px;
+  }
+  #mb-view header {
+    max-width: calc(100% - 132px);
+  }
+  #mb-view #mb-drawer {
+    width: min(320px, 75%);
+  }
+}

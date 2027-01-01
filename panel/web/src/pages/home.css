@@ -1,0 +1,250 @@
+@font-face {
+  font-family: Space;
+  src: url('/space.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+.night {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #000;
+  color: white;
+  font-family: Space, Arial, sans-serif;
+  --edge: clamp(22px, 4vw, 86px);
+}
+.night-scene,
+.night:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.night:after {
+  content: '';
+  z-index: -1;
+  background:
+    linear-gradient(180deg, #000b, transparent 23%, transparent 69%, #000 100%),
+    radial-gradient(ellipse at center, #01071166, transparent 62%);
+}
+.night header,
+.night footer,
+.night-brand,
+.night-about,
+.night nav,
+.night-action {
+  display: flex;
+  align-items: center;
+}
+.night header,
+.night footer {
+  justify-content: space-between;
+  padding: clamp(22px, 4vh, 46px) var(--edge);
+}
+.night-brand {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  gap: 11px;
+}
+.night-about,
+.night-close {
+  border: 0;
+  background: transparent;
+  gap: 8px;
+  padding: 8px 0;
+}
+.night main {
+  text-align: center;
+  align-self: center;
+  padding: 56px 18px 9vh;
+  text-shadow: 0 3px 25px #0009;
+}
+.night-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font:
+    600 11px Space,
+    sans-serif;
+  color: #e0e9f4;
+}
+.night-label:before,
+.night-label:after {
+  content: '';
+  width: 34px;
+  height: 1px;
+  background: #fff7;
+}
+.night h1 {
+  font-size: clamp(38px, 9vw, 162px);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.085em;
+  margin: 15px 0.08em 17px 0;
+}
+.night p {
+  font:
+    400 clamp(15px, 1.25vw, 20px)/1.55 Space,
+    Arial,
+    sans-serif;
+  margin: 0 auto;
+  color: #f1f3fa;
+  text-wrap: balance;
+}
+.night-action {
+  gap: 28px;
+  justify-content: center;
+  background: #fff;
+  border: 0;
+  color: #090b0f;
+  border-radius: 100px;
+  padding: 0 29px;
+  height: 54px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  margin: 36px auto 0;
+  box-shadow: 0 4px 28px #0004;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.night-action:hover:not(:disabled) {
+  background: #dfffc2;
+  transform: translateY(-2px);
+}
+.night-action:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.night footer {
+  font-size: 13px;
+  color: #b1b5bc;
+  gap: 18px;
+}
+.night nav {
+  gap: clamp(14px, 2.4vw, 44px);
+}
+.night a:hover,
+.night-about:hover {
+  color: #dfffc2;
+}
+.night dialog {
+  width: min(410px, 92vw);
+  margin: auto;
+  color: white;
+  background: #060708;
+  border: 1px solid #ffffff30;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 24px 100px #000b;
+}
+.night dialog::backdrop {
+  background: #0009;
+  backdrop-filter: blur(10px);
+}
+.night-close {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  padding: 9px;
+}
+.night dialog h2 {
+  font-size: 27px;
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+  margin: 20px 0;
+}
+.night dialog p {
+  font-size: 15px;
+  color: #cbced4;
+  margin-bottom: 18px;
+}
+.night dialog a {
+  color: #cbfda4;
+}
+.night dialog label {
+  color: #bec2cb;
+}
+.night dialog input {
+  display: block;
+  color: white;
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 11px;
+  padding: 13px;
+  font-size: 16px;
+  width: 100%;
+  margin: 8px 0 16px;
+}
+.night dialog .night-action {
+  width: 100%;
+  margin-top: 20px;
+  height: 48px;
+}
+@media (max-width: 700px) {
+  .night h1 {
+    font-size: 14vw;
+  }
+  .night-label {
+    font-size: 9px;
+  }
+  .night-brand {
+    font-size: 18px;
+    gap: 7px;
+  }
+  .night-brand img {
+    width: 26px;
+    height: auto;
+  }
+  .night footer {
+    flex-direction: column-reverse;
+    font-size: 12px;
+    gap: 12px;
+  }
+  .night nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .night main {
+    padding-bottom: 5vh;
+  }
+  .night p {
+    max-width: 330px;
+  }
+  .night-scene {
+    object-position: 72% center;
+  }
+  .night:after {
+    background: linear-gradient(#000c, transparent 20%, #0005 46%, #0002 70%, #000 98%);
+  }
+}
+@media(max-aspect-ratio: 1/1){
+ .night-scene{object-position:4% center}
+ .night main{align-self:start;padding:clamp(22px,7svh,78px) 16px 30px}
+ .night-action{margin-top:22px;height:48px}
+ .night h1{margin-top:10px;margin-bottom:12px}
+ .night:after{background:linear-gradient(#000c,#0003 22%,#0004 40%,transparent 62%,#000 99%)}
+}
+.night-scene {
+  top: 7svh;
+  height: 93svh;
+  object-position: center top;
+  mask-image: linear-gradient(transparent, black 5%);
+}
+@media (max-aspect-ratio: 1/1) {
+  .night-scene { object-position: 4% top; }
+}
+@media (max-height: 740px) and (orientation: portrait) {
+  .night main { padding-top: 20px; }
+  .night header { padding-block: 16px; }
+}

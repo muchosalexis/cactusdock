@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Politique de confidentialité — muchosblock</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/legal.css" />
+  </head>
+  <body>
+    <header>
+      <a href="/"><img src="/favicon.svg" width="30" height="34" alt="" />muchosblock</a><a href="/">← Accueil</a>
+    </header>
+    <main>
+      <small>Mis à jour le 31 décembre 2026</small>
+      <h1>Politique de confidentialité</h1>
+      <p>
+        muchosblock est un outil privé de gestion de serveurs Minecraft. Cette page explique quelles données le panel
+        utilise et ce qui change lorsque vous connectez Google Drive.
+      </p>
+      <h2>Accès au panel</h2>
+      <p>
+        Après la connexion, un cookie de session permet de vous reconnaître pendant douze heures au maximum. La
+        déconnexion révoque la session sur le serveur et retire le cookie du navigateur. Les administrateurs qui partagent l’accès au panel peuvent voir les
+        serveurs, les journaux, les pseudonymes des joueurs et les messages du chat. Les journaux du serveur peuvent
+        aussi contenir des adresses IP.
+      </p>
+      <h2>Cartes dynamiques</h2>
+      <p>
+        Lorsqu’un administrateur publie une carte, chacun peut consulter les dimensions choisies, les constructions,
+        les repères, le nom du serveur, son état et le nombre de joueurs. Si l’affichage des joueurs est activé,
+        leurs pseudonymes, visages et positions précises sont visibles des visiteurs de la carte. Le panel demande
+        les textures des personnages à Mojang à partir des identifiants Minecraft et conserve les visages en mémoire
+        pendant une heure. Le navigateur mémorise le choix entre les vues 2D et 3D.
+      </p>
+      <p>
+        Une carte reste consultable quand le serveur de jeu est arrêté. L’administrateur peut retirer son accès public
+        dans l’onglet Dynamic Maps. Les rendus restent stockés sur la machine du serveur pour une réactivation ultérieure.
+      </p>
+      <h2>Connexion facultative à Google Drive</h2>
+      <p>
+        Pour chaque serveur, vous pouvez autoriser muchosblock à copier les archives de monde sur Google Drive et à les
+        restaurer. Google communique votre adresse e-mail pour identifier le compte connecté. Le panel reçoit des jetons
+        d’autorisation, jamais votre mot de passe Google. Le jeton de renouvellement est chiffré sur le serveur.
+      </p>
+      <p>
+        L’autorisation <code>drive.file</code> limite l’accès aux fichiers créés par l’application ou que vous lui avez
+        explicitement ouverts. Le panel crée un dossier muchosblock et un sous-dossier par serveur. Il utilise les noms,
+        dates, tailles, identifiants et empreintes des fichiers pour afficher, vérifier et restaurer les sauvegardes.
+        Une archive peut contenir des données de joueurs, notamment leurs identifiants, inventaires et positions.
+      </p>
+      <h2>Qui peut accéder aux données ?</h2>
+      <p>
+        La connexion Drive est partagée avec les administrateurs du panel. Ils peuvent voir l’adresse associée et
+        restaurer les mondes du serveur concerné. Les copies distantes sont transmises à Google. Les règles de partage
+        du dossier Drive s’appliquent également. Le panel n’utilise pas les données Google à des fins publicitaires et
+        ne les vend pas.
+      </p>
+      <h2>Durée de conservation</h2>
+      <p>
+        Après une sauvegarde réussie, chaque emplacement conserve les cinq copies ordinaires les plus récentes et une
+        copie de minuit par jour sur les sept derniers jours. Les anciennes archives locales sont supprimées. Les
+        anciennes copies Drive sont placées dans la corbeille du compte après un transfert vérifié. Les journaux
+        Minecraft suivent les réglages de conservation du serveur.
+      </p>
+      <h2>Déconnecter Google et supprimer vos données</h2>
+      <p>
+        Dans le panel, ouvrez le serveur puis World → Google Drive → Disconnect. Cette action efface les identifiants
+        Google enregistrés pour ce serveur. Les archives restent sur Drive. Pour les effacer, supprimez le dossier
+        concerné puis videz la corbeille. Vous pouvez aussi
+        <a href="https://myaccount.google.com/connections">révoquer l’accès depuis votre compte Google</a>. Cette
+        révocation peut affecter plusieurs serveurs associés au même compte.
+      </p>
+
+      <p>Pour toute demande concernant cette instance, contactez son administrateur<span id="contact"></span>.</p>
+      <script src="/contact.js" defer></script>
+    </main>
+    <footer><a href="/privacy">Confidentialité</a><a href="/terms">Conditions d’utilisation</a></footer>
+  </body>
+</html>

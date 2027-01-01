@@ -1,0 +1,21 @@
+services:
+  panel:
+    environment:
+      PANEL_PROXY: ${PANEL_PROXY:-traefik}
+      PANEL_ORIGIN: https://${PANEL_DOMAIN:?Set PANEL_DOMAIN}
+    networks: [edge]
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: ${TRAEFIK_NETWORK:-traefik-net}
+      traefik.http.routers.muchosblock.rule: Host(`${PANEL_DOMAIN}`)
+      traefik.http.routers.muchosblock.entrypoints: websecure
+      traefik.http.routers.muchosblock.tls.certresolver: ${TRAEFIK_RESOLVER:-letsencrypt}
+      traefik.http.services.muchosblock.loadbalancer.server.port: "8080"
+      traefik.http.routers.muchosblock-http.rule: Host(`${PANEL_DOMAIN}`)
+      traefik.http.routers.muchosblock-http.entrypoints: web
+      traefik.http.routers.muchosblock-http.middlewares: muchosblock-tls
+      traefik.http.middlewares.muchosblock-tls.redirectscheme.scheme: https
+networks:
+  edge:
+    external: true
+    name: ${TRAEFIK_NETWORK:-traefik-net}
