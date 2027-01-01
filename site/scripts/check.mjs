@@ -11,7 +11,10 @@ function* nodes(root) {
   if (root.tagName) yield root;
   for (const child of root.childNodes ?? []) yield* nodes(child);
 }
+const verification = 'google123019636b838e0d.html';
+assert.equal(read(verification).trim(), `google-site-verification: ${verification}`);
 for (const file of readdirSync('dist', { recursive: true }).filter((x) => x.endsWith('.html'))) {
+  if (file === verification) continue;
   const canonical = origin + prefix + file.replace(/index\.html$/, '');
   const html = read(file);
   let title = '',
