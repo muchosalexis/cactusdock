@@ -29,7 +29,7 @@ for (const file of readdirSync('dist', { recursive: true }).filter((x) => x.ends
     if (a.type === 'application/ld+json') schema = JSON.parse(node.childNodes[0].value);
     if (a.property || a.name) social.add(a.property || a.name);
     if (node.tagName === 'img') assert('alt' in a, file);
-    for (const ref of [a.src, a.href, a.poster, a['data-src'], a.property === 'og:image' && a.content].filter(
+    for (const ref of [a.src, a.srcset, a.href, a.poster, a['data-src'], a.property === 'og:image' && a.content].filter(
       Boolean,
     )) {
       const target = new URL(ref, canonical);
