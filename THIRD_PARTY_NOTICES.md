@@ -301,3 +301,9 @@ The table covers direct and transitive lockfile entries, including development a
 | [yallist](https://www.npmjs.com/package/yallist/v/3.1.1) | 3.1.1 | ISC |
 | [yargs-parser](https://www.npmjs.com/package/yargs-parser/v/21.1.1) | 21.1.1 | ISC |
 | [yargs](https://www.npmjs.com/package/yargs/v/17.7.2) | 17.7.2 | MIT |
+
+## Documentation site
+
+The website uses the same desert scene, logo and font as the application. The banner and social card are browser captures of that composition. The silent video and dashboard screenshots show the panel with simulated server and chat data. BlueMap screenshots show a demonstration world. The site does not distribute Minecraft game files.
+
+The site build dependencies are separate from the panel runtime. The lockfile in site/ records their versions and license metadata. Astro (MIT), Marked (MIT), Sharp (Apache-2.0) and parse5 (MIT) run at build or verification time. The site ships static pages, first-party browser interactions and the bundled Space Grotesk license.

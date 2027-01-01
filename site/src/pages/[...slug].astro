@@ -1,0 +1,241 @@
+---
+import { readFileSync } from 'node:fs';
+import { marked } from 'marked';
+import Layout from '../Layout.astro';
+import Gallery from '../Gallery.astro';
+import Install from '../Install.astro';
+import { repo, pages, media, link, faq, guides } from '../data';
+export function getStaticPaths() {
+  return Object.keys(pages).map((slug) => ({ params: { slug: slug || undefined } }));
+}
+const slug = Astro.params.slug || '';
+const [name, desc] = pages[slug];
+const fr = slug.startsWith('fr');
+const home = slug === '' || slug === 'fr';
+const id = slug.split('/')[1];
+const source = fr ? 'installation.fr' : guides[id]?.[2];
+const features = fr
+  ? [
+      [
+        '01',
+        'Un seul tableau de bord',
+        'Suivez la mémoire, le processeur et les joueurs de chaque serveur. Envoyez une commande ou discutez avec les joueurs.',
+        'installation',
+      ],
+      [
+        '02',
+        'Des mods à la carte',
+        'Importez un modpack Modrinth ou CurseForge. Vérifiez la version de NeoForge avant de démarrer.',
+        'modpacks',
+      ],
+      [
+        '03',
+        'Sauvegardes automatiques',
+        'Conservez cinq sauvegardes courantes et sept jours de copies de minuit, avec Google Drive en option.',
+        'backups',
+      ],
+      [
+        '04',
+        'Cartes à partager',
+        'Explorez les constructions en 2D et 3D avec BlueMap. Activez le partage et la position des joueurs séparément.',
+        'bluemap',
+      ],
+    ]
+  : [
+      [
+        '01',
+        'Run multiple servers',
+        'Watch players, CPU and memory across your worlds. Open a live console or switch to chat to talk to players.',
+        'installation',
+      ],
+      [
+        '02',
+        'Build a modded world',
+        'Choose a NeoForge build, import a pack from Modrinth or CurseForge and export client mods for friends.',
+        'modpacks',
+      ],
+      [
+        '03',
+        'Keep a way back',
+        'Schedule five rotating backups and seven days of midnight snapshots. Add a second copy in Google Drive.',
+        'backups',
+      ],
+      [
+        '04',
+        'Share a map, keep the keys',
+        'Let friends explore BlueMap in 2D or 3D without an admin login. Publish positions only when players agree.',
+        'bluemap',
+      ],
+    ];
+function render(file: string) {
+  const markdown = readFileSync('../docs/' + file + '.md', 'utf8')
+    .replace(/^# .*\n/, '')
+    .replace(
+      /\]\(([\w-]+)\.md(#[\w-]+)?\)/g,
+      (_, key, hash = '') =>
+        '](' + link('docs/' + Object.keys(guides).find((k) => guides[k][2] === key)) + hash + ')',
+    )
+    .replaceAll('src="assets/', 'src="' + media(''));
+  return marked
+    .parse(markdown, { async: false })
+    .replace(
+      /<h2>([^<]+)<\/h2>/g,
+      (_, heading) =>
+        '<h2 id="' + heading.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '">' + heading + '</h2>',
+    );
+}
+---
+
+<Layout slug={slug}>
+  {home ? (
+    <>
+      <section class="hero">
+        <picture>
+          <source media="(max-width: 800px)" srcset={media('small.webp')} />
+          <img
+            class="scene"
+            width="1672"
+            height="941"
+            src={media('desert.webp')}
+            alt=""
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="wrap">
+          <p class="label">
+            <i></i>Minecraft Java Edition
+          </p>
+          <h1>
+            Cactus<span>Dock</span>
+          </h1>
+          <h2>{fr ? 'Vos mondes. Vos règles.' : 'Your worlds. Your control.'}</h2>
+          <p>
+            {fr
+              ? 'Hébergez vos serveurs Minecraft avec Docker. Gérez les mods, les sauvegardes et les cartes 3D depuis un panel open source.'
+              : 'Host Minecraft servers with Docker. Manage mods, schedule backups and share 3D maps from one open-source panel.'}
+          </p>
+          <div class="actions">
+            <a class="primary" href={link(fr ? 'fr/installation' : 'docs/installation')}>
+              {fr ? 'Installer' : 'Get started'} <span>→</span>
+            </a>
+            <a href={repo}>{fr ? 'Voir sur GitHub' : 'View on GitHub'} ↗</a>
+          </div>
+        </div>
+      </section>
+      <div class="loaders wrap">
+        {['Vanilla', 'Paper', 'Purpur', 'Fabric', 'Forge', 'NeoForge'].map((t) => (
+          <b>{t}</b>
+        ))}
+      </div>
+    </>
+  ) : (
+    <section class="wrap intro">
+      <p class="label">
+        <a href={link(fr ? 'fr' : '')}>CactusDock</a>
+        {source && !fr && (
+          <>
+            {' '}
+            / <a href={link('docs')}>Guides</a>
+          </>
+        )}
+      </p>
+      <h1>{name}</h1>
+      <p>{desc}</p>
+    </section>
+  )}
+  {(home || slug === 'features') && (
+    <section class="wrap">
+      {home && <h2>{fr ? 'Du premier bloc au serveur moddé' : 'From a first world to a modded server'}</h2>}
+      <div class="features">
+        {features.map(([n, t, d, k]) => (
+          <article>
+            <span class="label">{n} /</span>
+            <h3>{t}</h3>
+            <p>{d}</p>
+            <a href={link(fr && n === '01' ? 'fr/installation' : 'docs/' + k)}>
+              {fr ? (n === '01' ? 'Lire le guide' : 'Guide en anglais') : 'Read the guide'} →
+            </a>
+          </article>
+        ))}
+      </div>
+      {slug === 'features' && (
+        <div class="prose">
+          <h2>Which server type fits?</h2>
+          <p>
+            Start with Vanilla for the original game. Paper and Purpur support plugins. Fabric, Forge and
+            NeoForge load mods built for their respective platforms. Check each mod against the game version
+            and loader before importing.
+          </p>
+          <a href={link('docs/neoforge')}>Choose a NeoForge version →</a>
+        </div>
+      )}
+    </section>
+  )}
+  {(slug === '' || slug === 'screenshots') && (
+    <section class="wrap show">
+      {home && (
+        <>
+          <p class="label">Panel tour</p>
+          <h2>Inside CactusDock</h2>
+        </>
+      )}
+      <Gallery />
+      {home ? (
+        <a href={link('screenshots') + '#tour'}>Watch the short demo →</a>
+      ) : (
+        <div id="tour">
+          <h2>From the dashboard to chat</h2>
+          <p>
+            Silent demo with sample data. Open Dune, read the console, switch to player chat and check
+            installed mods.
+          </p>
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster={media('dashboard.jpg')}
+            src={media('tour.mp4')}
+            aria-label="CactusDock dashboard, console, chat and mod manager demo"
+          ></video>
+        </div>
+      )}
+    </section>
+  )}
+  {home && <Install fr={fr} />}
+  {(slug === 'faq' || slug === '') && (
+    <section class="wrap questions">
+      {home && <h2>Common questions</h2>}
+      {faq.slice(0, home ? 4 : faq.length).map(([q, a]) => (
+        <details>
+          <summary>{q}</summary>
+          <p>{a}</p>
+        </details>
+      ))}
+      {home && <a href={link('faq')}>All questions →</a>}
+    </section>
+  )}
+  {slug === 'docs' && (
+    <section class="wrap directory">
+      {Object.entries(guides).map(([key, [t, d]]) => (
+        <a href={link('docs/' + key)}>
+          <h2>{t} →</h2>
+          <p>{d}</p>
+        </a>
+      ))}
+    </section>
+  )}
+  {source && !home && (
+    <article class="wrap prose">
+      <div set:html={render(source)} />
+      <hr />
+      <a href={link('docs')}>{fr ? 'Tous les guides en anglais' : 'All guides'} →</a>
+    </article>
+  )}
+  {fr && home && (
+    <section class="wrap">
+      <h2>Découvrir le panel</h2>
+      <p>L’accueil est en français et les commandes d’administration sont en anglais.</p>
+      <a href={link('screenshots')}>Captures et démonstration →</a>
+    </section>
+  )}
+</Layout>

@@ -1,0 +1,41 @@
+---
+import { install, link } from './data';
+const { fr } = Astro.props;
+---
+
+<section class="wrap install">
+  <div>
+    <p class="label">Linux · Docker Compose v2</p>
+    <h2>{fr ? 'Installation rapide' : 'Start on your own host'}</h2>
+    <p>
+      {fr
+        ? 'L’administrateur contrôle le moteur Docker. Utilisez un hôte dédié.'
+        : 'The admin controls the Docker daemon. Use a dedicated machine or VM.'}
+    </p>
+    <a href={link(fr ? 'fr/installation' : 'docs/installation')}>
+      {fr ? 'Guide complet' : 'Installation guide'} →
+    </a>
+  </div>
+  <div class="terminal">
+    <button aria-live="polite" data-fr={String(fr)}>
+      {fr ? 'Copier' : 'Copy'}
+    </button>
+    <pre><code>{install}</code></pre>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.terminal button').forEach(
+    (button) =>
+      (button.onclick = async () => {
+        const initial = button.dataset.fr === 'true' ? 'Copier' : 'Copy';
+        try {
+          await navigator.clipboard.writeText(button.nextElementSibling!.textContent!);
+          button.textContent = initial === 'Copy' ? 'Copied' : 'Copié';
+        } catch {
+          window.getSelection()?.selectAllChildren(button.nextElementSibling!);
+          button.textContent = 'Ctrl / ⌘ + C';
+        }
+        setTimeout(() => (button.textContent = initial), 2200);
+      }),
+  );
+</script>

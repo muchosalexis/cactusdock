@@ -18,3 +18,5 @@ backups/
 *.tar*
 .DS_Store
 .env-init-*
+site/.astro/
+site/public/media/

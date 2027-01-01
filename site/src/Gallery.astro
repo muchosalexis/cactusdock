@@ -1,0 +1,36 @@
+---
+import { shots, media } from './data';
+---
+
+<div class="gallery">
+  <div class="tabs">
+    {shots.map(([id, label, alt], i) => (
+      <button aria-pressed={i === 0 ? 'true' : 'false'} data-src={media(id + '.jpg')} data-alt={alt}>
+        {label}
+      </button>
+    ))}
+  </div>
+  <figure>
+    <a href={media('console.jpg')}>
+      <img src={media('console.jpg')} alt={shots[0][2]} width="1360" height="840" loading="lazy" />
+    </a>
+    <figcaption aria-live="polite">{shots[0][2]}</figcaption>
+  </figure>
+  <noscript>
+    {shots.slice(1).map(([id, label]) => (
+      <a href={media(id + '.jpg')}>{label} </a>
+    ))}
+  </noscript>
+</div>
+<script>
+  for (const gallery of document.querySelectorAll('.gallery')) {
+    const tabs = gallery.querySelectorAll('button');
+    const image = gallery.querySelector('img')!;
+    for (const tab of tabs)
+      tab.onclick = () => {
+        tabs.forEach((b) => b.setAttribute('aria-pressed', String(b === tab)));
+        image.src = gallery.querySelector('a')!.href = tab.dataset.src!;
+        gallery.querySelector('figcaption')!.textContent = image.alt = tab.dataset.alt!;
+      };
+  }
+</script>

@@ -1,5 +1,22 @@
 # Installation and maintenance
 
+## Quick start on Linux
+
+Install Git, Bash, OpenSSL, Docker Engine and Compose v2 with support for `--wait`. Check the local Docker socket and keep this host dedicated to trusted workloads.
+
+```bash
+git clone https://github.com/muchosalexis/cactusdock.git
+cd cactusdock
+./install.sh
+docker compose ps
+```
+
+Read the Minecraft EULA before accepting. Choose a unique password with at least 15 characters and six distinct characters. Open http://localhost:8080 on the host. Select **Connexion**, then **New server**. Choose Vanilla, an available version, a free port and a memory limit that leaves room for the host. Click **Start**. After the first download, wait for the startup message in **Console** and join with a matching Java client using the host and game port. Enable the whitelist for private games.
+
+<img src="assets/dashboard.jpg" width="820" alt="Two worlds in the CactusDock dashboard">
+
+Next steps include [modpacks](modpacks.md), [NeoForge](neoforge.md), [maps](bluemap.md) and [backups](google-drive.md). For explicit environment settings, use the manual alternative below instead of the installer.
+
 Use a local Linux Docker Engine with access to `/var/run/docker.sock`. Choose a dedicated host or VM. The panel manages sibling containers and resolves their host paths through Docker. Use one installation per daemon because game and renderer names are derived from server IDs.
 
 ## Manual setup

@@ -1,0 +1,121 @@
+---
+import { pages, repo, link, media } from './data';
+import './style.css';
+const { slug } = Astro.props as { slug: string };
+const fr = slug.startsWith('fr');
+const home = slug === '' || slug === 'fr';
+const [name, description] = pages[slug] ?? ['Page not found', 'Return to the CactusDock documentation.'];
+const title = home ? name : name + ' | CactusDock';
+const url = (path: string) => new URL(path, Astro.site).href;
+const canonical = url(link(slug));
+const pair = home
+  ? ['', 'fr']
+  : ['docs/installation', 'fr/installation'].includes(slug)
+    ? ['docs/installation', 'fr/installation']
+    : null;
+const crumbs = [
+  [fr ? 'Accueil' : 'Home', fr ? 'fr' : ''],
+  ...(slug.startsWith('docs/') ? [['Guides', 'docs']] : []),
+  [name, slug],
+];
+const schema = home
+  ? {
+      '@type': 'SoftwareApplication',
+      name: 'CactusDock',
+      url: canonical,
+      description,
+      operatingSystem: 'Linux',
+      applicationCategory: 'DeveloperApplication',
+      license: repo + '/blob/main/LICENSE',
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+    }
+  : {
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map(([name, path], i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name,
+        item: url(link(path)),
+      })),
+    };
+---
+
+<!doctype html>
+<html lang={fr ? 'fr' : 'en'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={media('favicon.svg')} />
+    <link rel="preload" href={media('space.woff2')} as="font" type="font/woff2" crossorigin />
+    {slug === '404' ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {pair &&
+      ['en', 'fr', 'x-default'].map((lang, i) => (
+        <link rel="alternate" hreflang={lang} href={url(link(pair[i % 2]))} />
+      ))}
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={url(media('social.jpg'))} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={url(media('social.jpg'))} />
+    {slug !== '404' && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify({ '@context': 'https://schema.org', ...schema })}
+      />
+    )}
+    <style
+      is:inline
+      set:html={
+        '@font-face{font-family:Space;src:url(' +
+        media('space.woff2') +
+        ') format("woff2");font-weight:300 700;font-display:swap}'
+      }
+    ></style>
+  </head>
+  <body>
+    <header class="wrap">
+      <a class="brand" href={link(fr ? 'fr' : '')}>
+        <img src={media('favicon.svg')} width="30" height="34" alt="" />
+        CactusDock
+      </a>
+      <nav>
+        {[
+          ['features', 'Features'],
+          ['screenshots', 'Gallery'],
+          ['docs', 'Guides'],
+          ['faq', 'FAQ'],
+        ].map(([path, label]) => (
+          <a aria-current={slug === path ? 'page' : undefined} href={link(path)}>
+            {label}
+          </a>
+        ))}
+      </nav>
+      <div class="tools">
+        <a href={link(pair ? pair[fr ? 0 : 1] : fr ? '' : 'fr')} lang={fr ? 'en' : 'fr'}>
+          {fr ? 'EN' : 'FR'}
+        </a>
+        <a href={repo}>GitHub ↗</a>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="wrap">
+      <b>CactusDock</b>
+      <a href={repo + '/blob/main/LICENSE'}>AGPL-3.0</a>
+      <a href={repo + '/blob/main/CONTRIBUTING.md'}>Contribute</a>
+      <a href={repo + '/blob/main/SECURITY.md'}>Security</a>
+      <small>
+        {fr
+          ? 'Projet indépendant, sans affiliation avec Mojang ou Microsoft.'
+          : 'Independent project. Unaffiliated with Mojang or Microsoft.'}
+      </small>
+    </footer>
+  </body>
+</html>
