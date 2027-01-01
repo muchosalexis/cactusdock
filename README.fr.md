@@ -6,10 +6,10 @@ Un **panel Minecraft Java auto-hébergé avec Docker** pour gérer vos mondes, i
 
 [![CI](https://github.com/muchosalexis/cactusdock/actions/workflows/ci.yml/badge.svg)](https://github.com/muchosalexis/cactusdock/actions/workflows/ci.yml)
 [![Licence](https://img.shields.io/badge/licence-AGPL--3.0-82c95c)](LICENSE)
-[![Version](https://img.shields.io/badge/version-pr%C3%A9version-ffcf75)](CHANGELOG.md)
+[![GitHub release](https://img.shields.io/github/v/release/muchosalexis/cactusdock)](https://github.com/muchosalexis/cactusdock/releases/latest)
 [![Architectures](https://img.shields.io/badge/Docker-AMD64%20%7C%20ARM64-2496ed)](docs/installation.fr.md)
 
-[**Installation**](docs/installation.fr.md) · [Galerie](#galerie) · [Démonstration vidéo](docs/assets/tour.mp4) · [English](README.md)
+[Site officiel](https://muchosalexis.github.io/cactusdock/fr/) · [**Installation**](docs/installation.fr.md) · [Galerie](#galerie) · [Démonstration vidéo](docs/assets/tour.mp4) · [English](README.md)
 
 ![Deux serveurs Minecraft sur le tableau de bord](docs/assets/dashboard.jpg)
 

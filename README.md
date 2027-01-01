@@ -6,10 +6,10 @@ A self-hosted **Minecraft Java server panel for Docker**. Manage worlds, install
 
 [![CI](https://github.com/muchosalexis/cactusdock/actions/workflows/ci.yml/badge.svg)](https://github.com/muchosalexis/cactusdock/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-82c95c)](LICENSE)
-[![Release status](https://img.shields.io/badge/status-pre--release-ffcf75)](CHANGELOG.md)
+[![GitHub release](https://img.shields.io/github/v/release/muchosalexis/cactusdock)](https://github.com/muchosalexis/cactusdock/releases/latest)
 [![Panel builds](https://img.shields.io/badge/Docker-AMD64%20%7C%20ARM64-2496ed)](docs/installation.md)
 
-[**Get started**](#quick-start) · [Guides](#guides) · [Gallery](#gallery) · [Watch the demo](docs/assets/tour.mp4) · [Français](README.fr.md)
+[Website](https://muchosalexis.github.io/cactusdock/) · [**Get started**](#quick-start) · [Guides](#guides) · [Gallery](#gallery) · [Watch the demo](docs/assets/tour.mp4) · [Français](README.fr.md)
 
 ![Dune running alongside an offline Vanilla world](docs/assets/dashboard.jpg)
 

@@ -1,8 +1,8 @@
 # Changelog
 
-## 1.0.0 — Unreleased
+## 1.0.0 — 2027-01-01
 
-First self-hosted release candidate.
+First stable release of CactusDock for self-hosted Minecraft Java servers.
 
 - Manage multiple Minecraft Java servers with Docker, including NeoForge support and per-version Java selection.
 - Read console logs, send commands and follow public chat from the browser.
