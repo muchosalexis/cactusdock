@@ -436,3 +436,28 @@ footer small {
     overflow-wrap: anywhere;
   }
 }
+@media (max-width: 800px) and (orientation: portrait) {
+  .hero {
+    display: block;
+    min-height: min(calc(100svh - 104px), 960px);
+    padding-bottom: clamp(310px, 42svh, 440px);
+  }
+  .hero .wrap {
+    padding: clamp(10px, 2svh, 28px) 0 0;
+  }
+  .scene {
+    top: auto;
+    height: min(81%, 620px, calc(clamp(310px, 42svh, 440px) * 1.65));
+    object-position: 4% top;
+    mask-image: linear-gradient(transparent, black 12%);
+  }
+  .hero:after {
+    background: linear-gradient(#020303a8 24%, #02030399 42%, transparent 62%, transparent 85%, #020303 100%);
+  }
+  .hero .label {
+    margin-top: 8px;
+  }
+  .hero .actions {
+    margin-top: 22px;
+  }
+}
